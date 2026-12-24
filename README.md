@@ -4,8 +4,9 @@
 Sistem Informasi Wisata Desa (Siwida) adalah Sistem yang dibuat dengan tujuan memberi informasi wisata desa yang ada di Kecamatan Leuwiliang.
 
 ## ✅ Requirements
-- XAMPP (Local Dev)
+- PHP >= 8.3
 - Composer
+- XAMPP (Local Dev)
 
 ## Instalasi
 - Clone Repository
