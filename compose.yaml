@@ -25,6 +25,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      assets:
+        condition: service_completed_successfully
     command:
       - sh
       - -c
@@ -37,10 +39,35 @@ services:
         if [ ! -f vendor/autoload.php ]; then
           composer install --no-interaction --prefer-dist
         fi
+        i=0
+        while [ ! -f public/build/manifest.json ] && [ "$$i" -lt 60 ]; do
+          i=$$((i + 1))
+          sleep 1
+        done
+        if [ ! -f public/build/manifest.json ]; then
+          echo "Vite asset build is missing. Check the assets service logs."
+          exit 1
+        fi
         php artisan config:clear
         php artisan migrate --force
         [ -L public/storage ] || ln -s ../storage/app/public public/storage
         exec php artisan serve --host=0.0.0.0 --port=8000 --no-reload
+
+  assets:
+    image: docker.io/library/node:22-bookworm-slim
+    working_dir: /app
+    volumes:
+      - .:/app:Z
+      - node-modules:/app/node_modules
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        if [ ! -x node_modules/.bin/vite ]; then
+          npm ci --no-audit --no-fund
+        fi
+        npm run build
 
   db:
     image: docker.io/library/mariadb:11.4
@@ -60,3 +87,4 @@ services:
 
 volumes:
   db-data:
+  node-modules:

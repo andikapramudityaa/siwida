@@ -1,54 +1,141 @@
 @extends('layouts.main')
 
 @section('body')
-    <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item">
-                <a href="/" class="link-success text-decoration-none">
-                    <i class="fa-solid fa-house"></i>
+    <div class="container-page py-8 sm:py-12">
+        <div class="grid overflow-hidden rounded-[2rem] border border-forest-900/10 bg-white shadow-soft lg:grid-cols-[1.04fr_0.96fr]">
+            <aside class="hero-mesh relative hidden min-h-[640px] flex-col justify-between overflow-hidden p-10 text-white lg:flex">
+                <div class="hero-grid pointer-events-none absolute inset-0"></div>
+                <div class="pointer-events-none absolute -top-20 -right-20 h-64 w-64 animate-float-slow rounded-full bg-forest-400/25 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sun/10 blur-3xl"></div>
+
+                <a href="/" class="relative z-10 flex items-center gap-3">
+                    <span class="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white/10 backdrop-blur-sm">
+                        <x-lucide-mountain class="h-6 w-6 text-forest-300" />
+                    </span>
+                    <span class="flex flex-col leading-none">
+                        <span class="font-display text-2xl font-bold text-white">Siwida</span>
+                        <span class="mt-1 text-[9px] font-bold tracking-[0.16em] text-forest-300 uppercase">Wisata Desa Leuwiliang</span>
+                    </span>
                 </a>
-            </li>
-            <li class="breadcrumb-item active" aria-current="page">
-                Login
-            </li>
-        </ol>
-    </nav>
 
-    <x-success-alert />
+                <div class="relative z-10 max-w-md">
+                    <p class="section-eyebrow text-forest-300">
+                        <x-lucide-sparkles class="h-4 w-4 text-sun" />
+                        Selamat datang kembali
+                    </p>
+                    <h2 class="mt-4 font-display text-4xl leading-[1.05] font-bold xl:text-5xl">
+                        Jelajahi pesona desa, satu langkah lagi.
+                    </h2>
+                    <p class="mt-5 text-sm leading-relaxed text-forest-200/80">
+                        Masuk untuk mengelola data wisata, memantau permintaan warga, atau sekadar melihat destinasi
+                        favoritmu.
+                    </p>
 
-    @if (session()->has('loginError'))
-        <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
-            <i class="fa-solid fa-circle-xmark me-2"></i> {{ session('loginError') }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-        </div>
-    @endif
-
-    <h5 class="text-center fs-4 text-uppercase mt-5">Login Akun</h5>
-    <p class="text-center text-muted mb-3">Masukan identitas anda untuk melanjutkan</p>
-
-    <div class="col d-flex justify-content-center">
-        <div class="col-lg-4">
-            <form action="/validate" method="POST">
-                @csrf
-                <div class="mb-3">
-                    <input type="text" name="username" class="form-control @error('username') is-invalid @enderror"
-                        id="username" maxlength="30" placeholder="Nama Pengguna" autofocus required
-                        value="{{ old('username') }}">
-                    <x-form-error-message id="username" />
+                    <div class="mt-8 flex flex-wrap gap-2">
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-forest-100 backdrop-blur-sm">
+                            <x-lucide-map-pin class="h-3.5 w-3.5 text-forest-300" />
+                            11 Desa
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-forest-100 backdrop-blur-sm">
+                            <x-lucide-mountain class="h-3.5 w-3.5 text-forest-300" />
+                            30+ Destinasi
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-[11px] font-semibold text-forest-100 backdrop-blur-sm">
+                            <x-lucide-shield class="h-3.5 w-3.5 text-forest-300" />
+                            Akun terverifikasi
+                        </span>
+                    </div>
                 </div>
 
-                <div class="mb-4">
-                    <input type="password" name="password" class="form-control" id="password" maxlength="255"
-                        placeholder="Password" required>
+                <div class="relative z-10 flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sun/20 text-sun">
+                        <x-lucide-leaf class="h-5 w-5" />
+                    </span>
+                    <p class="text-xs leading-relaxed text-forest-200/80">
+                        “Alam Leuwiliang menyimpan banyak cerita yang layak untuk dijelajahi.”
+                    </p>
                 </div>
+            </aside>
 
-                <button type="submit" class="btn btn-success w-100 mb-3">Masuk</button>
+            <div class="relative flex flex-col justify-center p-6 sm:p-10 lg:p-12">
+                <a href="/" class="mb-8 inline-flex items-center gap-3 lg:hidden">
+                    <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-forest-900">
+                        <x-lucide-mountain class="h-5 w-5 text-forest-300" />
+                    </span>
+                    <span class="font-display text-xl font-bold text-forest-950">Siwida</span>
+                </a>
 
-                <div class="col d-flex justify-content-center">
-                    <p class="text-muted">Belum Punya Akun?&nbsp;</p>
-                    <a href="/users/create" class="text-decoration-none text-success">Daftar</a>
+                <div class="mx-auto w-full max-w-md">
+                    <p class="section-eyebrow">
+                        <span class="h-px w-7 bg-forest-500"></span>
+                        Masuk akun
+                    </p>
+                    <h1 class="mt-3 font-display text-3xl font-bold tracking-tight text-forest-950 sm:text-4xl">
+                        Selamat datang lagi
+                    </h1>
+                    <p class="mt-2 text-sm text-muted">Masukkan identitasmu untuk melanjutkan.</p>
+
+                    <div class="mt-6">
+                        <x-success-alert />
+                    </div>
+
+                    @if (session()->has('loginError'))
+                        <div class="mb-5 flex items-start gap-3 rounded-2xl border border-clay/20 bg-clay/10 px-4 py-3.5 text-sm text-clay" role="alert">
+                            <x-lucide-circle-alert class="mt-0.5 h-4 w-4 shrink-0" />
+                            <p class="font-medium">{{ session('loginError') }}</p>
+                        </div>
+                    @endif
+
+                    <form action="/validate" method="POST" class="mt-6 space-y-5">
+                        @csrf
+
+                        <div>
+                            <label for="username" class="field-label">Nama pengguna</label>
+                            <div class="relative">
+                                <x-lucide-user class="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted/70" />
+                                <input type="text" name="username" id="username" maxlength="30" autofocus required
+                                    placeholder="Masukkan nama pengguna" value="{{ old('username') }}"
+                                    class="field-input pl-11 @error('username') is-invalid @enderror" />
+                            </div>
+                            <x-form-error-message id="username" />
+                        </div>
+
+                        <div>
+                            <label for="password" class="field-label">Kata sandi</label>
+                            <div class="relative">
+                                <x-lucide-lock class="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-muted/70" />
+                                <input type="password" name="password" id="password" maxlength="255" required
+                                    placeholder="Masukkan kata sandi" autocomplete="current-password"
+                                    class="field-input pr-12 pl-11 @error('password') is-invalid @enderror" />
+                                <button type="button" data-password-toggle="password" aria-label="Tampilkan kata sandi"
+                                    class="absolute top-1/2 right-2.5 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-forest-50 hover:text-forest-900">
+                                    <x-lucide-eye data-eye class="h-4 w-4" />
+                                    <x-lucide-eye-off data-eye-off class="hidden h-4 w-4" />
+                                </button>
+                            </div>
+                            <x-form-error-message id="password" />
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full py-3.5">
+                            <x-lucide-log-in class="h-4 w-4" />
+                            Masuk
+                        </button>
+                    </form>
+
+                    <div class="mt-7 flex items-center gap-3 text-[11px] font-semibold tracking-wide text-muted uppercase">
+                        <span class="h-px flex-1 bg-forest-900/10"></span>
+                        atau
+                        <span class="h-px flex-1 bg-forest-900/10"></span>
+                    </div>
+
+                    <p class="mt-6 text-center text-sm text-muted">
+                        Belum punya akun?
+                        <a href="/users/create" class="font-bold text-forest-600 underline-offset-2 transition-colors hover:text-forest-900 hover:underline">
+                            Daftar sekarang
+                        </a>
+                    </p>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
 @endsection

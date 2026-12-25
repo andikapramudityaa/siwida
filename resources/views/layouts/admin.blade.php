@@ -1,99 +1,155 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title> Admin - {{ $pageTitle }} </title>
+    <meta name="theme-color" content="#0b2f24" />
+    <title>Admin Siwida — {{ $pageTitle ?? 'Panel Admin' }}</title>
 
-    {{-- Bootstrap --}}
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous" />
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.5/dist/umd/popper.min.js"
-        integrity="sha384-Xe+8cL9oJa6tN/veChSP7q+mnSPaj5Bcu9mPX5F5xIGE0DVittaqT5lorf0EI7Vk" crossorigin="anonymous">
-    </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.min.js"
-        integrity="sha384-ODmDIVzN+pFdexxHEHFBQH3/9/vQ9uori45z4JjnFsRydbmQbmL5t1tQ0culUzyK" crossorigin="anonymous">
+    <script>
+        document.documentElement.classList.add('js');
     </script>
 
-    <!-- Google Fonts -->
-    <link href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    {{-- Main CSS --}}
-    <link rel="stylesheet" href="{{ asset('css/main.css') }}">
-
-    {{-- Favicon --}}
-    <link rel="icon" href="{{ asset('favicon.ico') }}">
-
-    {{-- Font Awesome Kit --}}
-    <script src="https://kit.fontawesome.com/cf6a86679c.js" crossorigin="anonymous"></script>
-
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml" />
+    <link rel="alternate icon" href="{{ asset('favicon.ico') }}" />
     @yield('head')
 </head>
+<body class="min-h-screen bg-[#f4f1e8] text-forest-950 antialiased">
+    <a href="#admin-content"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-forest-900 focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white">
+        Langsung ke konten
+    </a>
 
-<body>
-    <nav class="navbar bg-white navbar-expand-md shadow-sm mb-3">
-        <div class="container">
+    <button type="button" data-admin-overlay aria-label="Tutup menu admin"
+        class="admin-overlay fixed inset-0 z-40 bg-forest-950/50 backdrop-blur-sm lg:hidden"></button>
 
-            <a class="navbar-brand" href="/admin/tourisms">
-                <img src="{{ asset('images/logo-kabupaten.png') }}" alt="Siwida" height="30" width="28">
+    <aside data-admin-sidebar class="admin-sidebar fixed inset-y-0 left-0 z-50 flex w-[280px] flex-col px-5 py-6 text-white lg:z-40">
+        <div class="flex items-center justify-between gap-3 px-1">
+            <a href="/admin/tourisms" class="group flex items-center gap-3">
+                <span
+                    class="flex h-11 w-11 items-center justify-center rounded-2xl bg-forest-400 text-forest-950 shadow-[0_12px_28px_-12px_rgba(76,191,146,0.8)] transition-transform duration-500 group-hover:-rotate-6">
+                    <x-lucide-mountain class="h-6 w-6" />
+                </span>
+                <span class="flex flex-col leading-none">
+                    <span class="font-display text-2xl font-bold text-white">Siwida</span>
+                    <span class="mt-1 text-[9px] font-bold tracking-[0.18em] text-forest-300 uppercase">Panel Admin</span>
+                </span>
             </a>
 
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="fa-solid fa-bars-staggered"></span>
+            <button type="button" data-sidebar-toggle aria-label="Tutup menu"
+                class="btn-icon text-forest-100/70 hover:bg-white/10 hover:text-white lg:hidden">
+                <x-lucide-x class="h-5 w-5" />
             </button>
-
-            @auth
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto">
-                        <li class="nav-item me-2">
-                            <a class="nav-link {{ $pageTitle === 'Wisata' || $pageTitle === 'Permintaan Wisata' ? 'text-success' : '' }}"
-                                href="/admin/tourisms">
-                                Wisata
-                            </a>
-                        </li>
-                        <li class="nav-item me-2">
-                            <a class="nav-link {{ $pageTitle === 'Akun' ? 'text-success' : '' }}" href="/admin/users">
-                                Akun
-                            </a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown"
-                                aria-expanded="false">
-                                <i class="fa-solid fa-circle-user link-success"></i>
-                                &nbsp; <b>{{ auth()->user()->name }}</b>
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li>
-                                    <a class="dropdown-item" href="/">
-                                        <i class="fa-solid fa-earth-asia fa-fw"></i>
-                                        &nbsp; Website
-                                    </a>
-                                </li>
-                                <li>
-                                    <form action="/logout" method="POST" class="mt-2 mb-2">
-                                        @csrf
-                                        <button class="dropdown-item" type="submit">
-                                            <i class="fa-solid fa-right-from-bracket fa-fw"></i>
-                                            &nbsp; Logout
-                                        </button>
-                                    </form>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            @endauth
         </div>
-    </nav>
 
-    <div class="container">
-        @yield('body')
+        <div class="mt-8 px-4">
+            <p class="text-[10px] font-bold tracking-[0.16em] text-forest-200/50 uppercase">Menu utama</p>
+        </div>
+
+        <nav class="mt-3 flex flex-1 flex-col gap-1.5" aria-label="Navigasi admin">
+            <a href="/admin/tourisms" class="admin-nav-link {{ request()->routeIs('tourisms.*') ? 'is-active' : '' }}">
+                <x-lucide-map class="h-5 w-5" />
+                <span class="flex-1">Wisata</span>
+                @if (request()->routeIs('tourisms.*'))
+                    <span class="h-1.5 w-1.5 rounded-full bg-forest-300"></span>
+                @endif
+            </a>
+
+            <a href="/admin/requestTourisms"
+                class="admin-nav-link {{ request()->routeIs('requestTourisms.*') ? 'is-active' : '' }}">
+                <x-lucide-inbox class="h-5 w-5" />
+                <span class="flex-1">Permintaan Wisata</span>
+                @if (($pendingRequestsCount ?? 0) > 0)
+                    <span class="inline-flex min-w-6 items-center justify-center rounded-full bg-clay px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        {{ $pendingRequestsCount }}
+                    </span>
+                @endif
+            </a>
+
+            <a href="/admin/users" class="admin-nav-link {{ request()->routeIs('users.*') ? 'is-active' : '' }}">
+                <x-lucide-users class="h-5 w-5" />
+                <span class="flex-1">Akun</span>
+                @if (request()->routeIs('users.*'))
+                    <span class="h-1.5 w-1.5 rounded-full bg-forest-300"></span>
+                @endif
+            </a>
+        </nav>
+
+        <div class="mt-6 space-y-1.5 border-t border-white/10 pt-5">
+            <a href="/" class="admin-nav-link">
+                <x-lucide-globe class="h-5 w-5" />
+                <span class="flex-1">Lihat Website</span>
+                <x-lucide-arrow-up-right class="h-4 w-4 opacity-60" />
+            </a>
+
+            <div class="mt-2 flex items-center gap-3 rounded-2xl bg-white/5 px-3 py-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-forest-400/20 text-xs font-bold text-forest-200">
+                    {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
+                </span>
+                <div class="min-w-0 flex-1">
+                    <p class="truncate text-xs font-bold text-white">{{ auth()->user()->name ?? 'Admin' }}</p>
+                    <p class="truncate text-[11px] text-forest-200/60">@ {{ auth()->user()->username ?? 'admin' }}</p>
+                </div>
+            </div>
+
+            <form action="/logout" method="POST" class="pt-1">
+                @csrf
+                <button type="submit"
+                    class="admin-nav-link w-full cursor-pointer text-clay/90 hover:bg-clay/15 hover:text-white">
+                    <x-lucide-log-out class="h-5 w-5" />
+                    <span>Keluar</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="lg:pl-[280px]">
+        <header class="sticky top-0 z-30 border-b border-forest-900/5 bg-[#f4f1e8]/85 backdrop-blur-xl">
+            <div class="flex h-[72px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+                <div class="flex items-center gap-3">
+                    <button type="button" data-sidebar-toggle aria-label="Buka menu admin"
+                        class="btn-icon border border-forest-900/10 bg-white text-forest-900 lg:hidden">
+                        <x-lucide-menu class="h-5 w-5" />
+                    </button>
+                    <div>
+                        <p class="text-[10px] font-bold tracking-[0.14em] text-muted uppercase">Panel Admin</p>
+                        <p class="font-display text-lg leading-tight font-bold text-forest-950">{{ $pageTitle ?? 'Dashboard' }}</p>
+                    </div>
+                </div>
+
+                <details data-dropdown class="group relative">
+                    <summary
+                        class="flex cursor-pointer list-none items-center gap-2.5 rounded-full border border-forest-900/10 bg-white py-1.5 pr-3.5 pl-1.5 transition-all duration-300 hover:border-forest-900/20">
+                        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-forest-900 text-xs font-bold text-forest-100">
+                            {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
+                        </span>
+                        <span class="hidden max-w-32 truncate text-xs font-bold text-forest-900 sm:block">{{ auth()->user()->name ?? 'Admin' }}</span>
+                        <x-lucide-chevron-down class="h-4 w-4 text-muted transition-transform duration-300 group-open:rotate-180" />
+                    </summary>
+
+                    <div class="invisible absolute right-0 mt-3 w-52 origin-top-right scale-95 rounded-2xl border border-forest-900/10 bg-white p-2 opacity-0 shadow-soft transition-all duration-200 group-open:visible group-open:scale-100 group-open:opacity-100">
+                        <a href="/" class="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-forest-800 transition-colors hover:bg-forest-50">
+                            <x-lucide-globe class="h-4 w-4 text-forest-500" />
+                            Lihat Website
+                        </a>
+                        <form action="/logout" method="POST">
+                            @csrf
+                            <button type="submit" class="flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-clay transition-colors hover:bg-clay/10">
+                                <x-lucide-log-out class="h-4 w-4" />
+                                Keluar
+                            </button>
+                        </form>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <main id="admin-content" class="min-h-[calc(100vh-72px)] px-5 py-7 sm:px-8 lg:px-10 lg:py-9">
+            @yield('body')
+        </main>
     </div>
 </body>
-
 </html>

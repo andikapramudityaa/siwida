@@ -19,7 +19,10 @@ class RequestTourismController extends Controller
         return view('admin.tourism.request', [
             'pageTitle' => 'Permintaan Wisata',
             'requestTourisms' => RequestTourism::with('village', 'user')->latest()
-                ->filter(request(['search']))->paginate(5)->withQueryString()
+                ->filter(request(['search']))->paginate(5)->withQueryString(),
+            'totalRequests' => RequestTourism::count(),
+            'totalTambah' => RequestTourism::where('type', 'Tambah')->count(),
+            'totalUbah' => RequestTourism::where('type', 'Ubah')->count(),
         ]);
     }
 

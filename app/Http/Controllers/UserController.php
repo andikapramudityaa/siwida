@@ -19,7 +19,9 @@ class UserController extends Controller
     {
         return view('admin.user', [
             'pageTitle' => 'Akun',
-            'users' => User::filter(request(['search']))->paginate(10)->withQueryString()
+            'users' => User::filter(request(['search']))->paginate(10)->withQueryString(),
+            'totalUsers' => User::count(),
+            'totalAdmins' => User::where('isAdmin', true)->count(),
         ]);
     }
 

@@ -22,7 +22,9 @@ class AdminTourismController extends Controller
         return view('admin.tourism', [
             'pageTitle' => 'Wisata',
             'tourisms' => Tourism::with('village')->latest()->filter(request(['search']))->paginate(5)->withQueryString(),
-            'requestTourisms' => RequestTourism::all()
+            'requestTourisms' => RequestTourism::all(),
+            'totalTourisms' => Tourism::count(),
+            'totalVillages' => Village::count(),
         ]);
     }
 
@@ -59,7 +61,7 @@ class AdminTourismController extends Controller
             'image' => 'image|file|max:1024'
         ]);
 
-        $validatedData['slug'] = Str::replace(' ', '-', $validatedData['name']);
+        $validatedData['slug'] = Str::slug($validatedData['name']);
         $validatedData['image'] = $request->file('image')->store('tourism-images');
 
         Tourism::create($validatedData);
@@ -76,7 +78,7 @@ class AdminTourismController extends Controller
     public function edit(Tourism $tourism)
     {
         return view('admin.tourism.edit', [
-            'pageTitle' => 'Tambah Wisata',
+            'pageTitle' => 'Ubah Wisata',
             'villages' => Village::all(),
             'tourism' => $tourism->load('village'),
         ]);
@@ -107,7 +109,7 @@ class AdminTourismController extends Controller
             'image' => 'image|file|max:1024'
         ]);
 
-        $validatedData['slug'] = Str::replace(' ', '-', $validatedData['name']);
+        $validatedData['slug'] = Str::slug($validatedData['name']);
 
         if ($request->file('image')) { // If there new image then
             Storage::delete($request->oldImage);

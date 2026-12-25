@@ -12,7 +12,9 @@ class HomeController extends Controller
         return view('home', [
             'pageTitle' => 'Beranda',
             'villages' => Village::all(),
-            'tourisms' => Tourism::with('village')->latest()->filter(request(['search']))->paginate(5)->withQueryString()
+            'activeVillage' => null,
+            'totalTourisms' => Tourism::count(),
+            'tourisms' => Tourism::with('village')->latest()->filter(request(['search']))->paginate(6)->withQueryString(),
         ]);
     }
 
@@ -21,7 +23,9 @@ class HomeController extends Controller
         return view('home', [
             'pageTitle' => 'Desa ' . $village->name,
             'villages' => Village::all(),
-            'tourisms' => Tourism::where('village_id', $village->id)->latest()->filter(request(['search']))->paginate(5)->withQueryString()
+            'activeVillage' => $village,
+            'totalTourisms' => Tourism::count(),
+            'tourisms' => Tourism::where('village_id', $village->id)->with('village')->latest()->filter(request(['search']))->paginate(6)->withQueryString(),
         ]);
     }
 }
