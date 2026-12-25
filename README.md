@@ -5,6 +5,23 @@ Sistem Informasi Wisata Desa (Siwida) adalah sistem yang dibuat dengan tujuan me
 
 Aplikasi ini mencakup situs publik untuk menjelajahi destinasi wisata desa serta panel admin untuk mengelola data wisata, permintaan wisata dari warga, dan akun pengguna.
 
+## 📸 Tampilan Website
+
+Screenshot berikut diambil menggunakan data demo Siwida.
+
+### Halaman Publik
+![Beranda Siwida](docs/screenshots/beranda.png)
+
+![Detail Wisata Siwida](docs/screenshots/detail-wisata.png)
+
+### Panel Admin
+![Kelola Wisata Admin Siwida](docs/screenshots/admin-wisata.png)
+
+### Tampilan Mobile
+| Beranda Mobile | Panel Admin Mobile |
+| --- | --- |
+| <img src="docs/screenshots/mobile-beranda.png" width="320" alt="Beranda Siwida di mobile" /> | <img src="docs/screenshots/mobile-admin.png" width="320" alt="Panel admin Siwida di mobile" /> |
+
 ## ✅ Requirements
 
 **Dengan Podman Compose (direkomendasikan):**
