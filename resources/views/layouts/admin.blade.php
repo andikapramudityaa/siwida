@@ -23,7 +23,9 @@
         Langsung ke konten
     </a>
 
-    <aside class="admin-sidebar fixed inset-y-0 left-0 z-40 hidden w-[280px] flex-col px-5 py-6 text-white lg:flex">
+    <div class="flex min-h-screen">
+        <aside class="hidden w-[280px] shrink-0 bg-[#08241b] lg:block">
+            <div class="admin-sidebar sticky top-0 flex h-screen flex-col px-5 py-6 text-white">
         <div class="flex items-center justify-between gap-3 px-1">
             <a href="/admin/tourisms" class="group flex items-center gap-3">
                 <span
@@ -96,9 +98,10 @@
                 </button>
             </form>
         </div>
-    </aside>
+            </div>
+        </aside>
 
-    <div class="lg:pl-[280px]">
+        <div class="min-w-0 flex-1">
         <header class="sticky top-0 z-30 border-b border-forest-900/5 bg-[#f4f1e8]/85 backdrop-blur-xl">
             <div class="flex h-16 items-center justify-between gap-4 px-5 sm:h-[72px] sm:px-8 lg:px-10">
                 <div class="flex min-w-0 items-center gap-3">
@@ -145,6 +148,7 @@
             class="min-h-[calc(100vh-64px)] px-5 pt-6 pb-28 sm:px-8 sm:pt-7 lg:min-h-[calc(100vh-72px)] lg:px-10 lg:pt-9 lg:pb-9">
             @yield('body')
         </main>
+        </div>
     </div>
 
     {{-- Mobile admin bottom navigation --}}
