@@ -19,24 +19,25 @@ if (header) {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Mobile navigation                                                         */
+/*  Mobile account sheet                                                      */
 /* -------------------------------------------------------------------------- */
-const mobileMenuToggle = document.querySelector('[data-mobile-menu-toggle]');
-const mobileMenu = document.querySelector('[data-mobile-menu]');
+const accountSheet = document.querySelector('[data-mobile-account-sheet]');
+const accountToggle = document.querySelector('[data-mobile-account-toggle]');
+const accountClose = document.querySelector('[data-mobile-account-close]');
 
-const closeMobileMenu = () => {
-    mobileMenu?.classList.remove('is-open');
-    mobileMenuToggle?.setAttribute('aria-expanded', 'false');
+const setAccountSheet = (open) => {
+    if (!accountSheet) {
+        return;
+    }
+
+    accountSheet.classList.toggle('is-open', open);
+    accountSheet.setAttribute('aria-hidden', String(!open));
+    accountToggle?.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('overflow-hidden', open);
 };
 
-mobileMenuToggle?.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('is-open');
-    mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-mobileMenu?.querySelectorAll('a, button').forEach((item) => {
-    item.addEventListener('click', closeMobileMenu);
-});
+accountToggle?.addEventListener('click', () => setAccountSheet(true));
+accountClose?.addEventListener('click', () => setAccountSheet(false));
 
 /* -------------------------------------------------------------------------- */
 /*  Dropdowns & escape key                                                    */
@@ -51,11 +52,10 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-        closeMobileMenu();
+        setAccountSheet(false);
         document.querySelectorAll('details[data-dropdown][open]').forEach((details) => {
             details.removeAttribute('open');
         });
-        setSidebar(false);
     }
 });
 
@@ -244,30 +244,6 @@ document.querySelectorAll('[data-upload-zone]').forEach((zone) => {
         input.dispatchEvent(new Event('change', { bubbles: true }));
     });
 });
-
-/* -------------------------------------------------------------------------- */
-/*  Admin sidebar                                                             */
-/* -------------------------------------------------------------------------- */
-const adminSidebar = document.querySelector('[data-admin-sidebar]');
-const adminOverlay = document.querySelector('[data-admin-overlay]');
-
-function setSidebar(open) {
-    if (!adminSidebar) {
-        return;
-    }
-
-    adminSidebar.classList.toggle('is-open', open);
-    adminOverlay?.classList.toggle('is-open', open);
-    document.body.classList.toggle('overflow-hidden', open);
-}
-
-document.querySelectorAll('[data-sidebar-toggle]').forEach((button) => {
-    button.addEventListener('click', () => {
-        setSidebar(!adminSidebar?.classList.contains('is-open'));
-    });
-});
-
-adminOverlay?.addEventListener('click', () => setSidebar(false));
 
 /* -------------------------------------------------------------------------- */
 /*  Back to top                                                               */

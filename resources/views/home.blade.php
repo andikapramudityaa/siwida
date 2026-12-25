@@ -165,14 +165,14 @@
             </a>
         </div>
 
-        <div class="no-scrollbar -mx-5 mt-8 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" data-reveal>
+        <div class="no-scrollbar -mx-5 mt-8 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:px-0" data-reveal>
             <a href="{{ request('search') ? '/?search=' . urlencode(request('search')) : '/' }}"
-                class="shrink-0 rounded-full border px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-all duration-300 {{ !$activeVillage ? 'border-forest-900 bg-forest-900 text-white shadow-[0_10px_24px_-14px_rgba(11,47,36,0.9)]' : 'border-forest-900/10 bg-white/80 text-forest-800 hover:border-forest-900/25 hover:bg-white' }}">
+                class="shrink-0 snap-start rounded-full border px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-all duration-300 {{ !$activeVillage ? 'border-forest-900 bg-forest-900 text-white shadow-[0_10px_24px_-14px_rgba(11,47,36,0.9)]' : 'border-forest-900/10 bg-white/80 text-forest-800 hover:border-forest-900/25 hover:bg-white' }}">
                 Semua Desa
             </a>
             @foreach ($villages as $village)
                 <a href="/villages/{{ $village->slug }}{{ request('search') ? '?search=' . urlencode(request('search')) : '' }}"
-                    class="shrink-0 rounded-full border px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-all duration-300 {{ $activeVillage && $activeVillage->id === $village->id ? 'border-forest-900 bg-forest-900 text-white shadow-[0_10px_24px_-14px_rgba(11,47,36,0.9)]' : 'border-forest-900/10 bg-white/80 text-forest-800 hover:border-forest-900/25 hover:bg-white' }}">
+                    class="shrink-0 snap-start rounded-full border px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-all duration-300 {{ $activeVillage && $activeVillage->id === $village->id ? 'border-forest-900 bg-forest-900 text-white shadow-[0_10px_24px_-14px_rgba(11,47,36,0.9)]' : 'border-forest-900/10 bg-white/80 text-forest-800 hover:border-forest-900/25 hover:bg-white' }}">
                     Desa {{ $village->name }}
                 </a>
             @endforeach

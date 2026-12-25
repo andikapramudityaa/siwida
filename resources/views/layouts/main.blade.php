@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description"
         content="Siwida — Sistem Informasi Wisata Desa Kecamatan Leuwiliang, Kabupaten Bogor. Temukan curug, bukit, telaga, dan desa wisata terbaik." />
     <meta name="theme-color" content="#0b2f24" />
@@ -19,22 +19,22 @@
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}" />
     @yield('head')
 </head>
-<body class="min-h-screen overflow-x-hidden bg-cream text-forest-950 antialiased">
+<body class="min-h-screen overflow-x-hidden bg-cream pb-28 text-forest-950 antialiased lg:pb-0">
     <a href="#main-content"
         class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-forest-900 focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white">
         Langsung ke konten
     </a>
 
     <header data-site-header
-        class="site-header sticky top-0 z-50 border-b border-forest-900/5 bg-cream/85 backdrop-blur-xl">
-        <div class="container-page flex h-[76px] items-center justify-between gap-4">
+        class="site-header sticky top-0 z-40 border-b border-forest-900/5 bg-cream/85 backdrop-blur-xl">
+        <div class="container-page flex h-16 items-center justify-between gap-4 sm:h-[76px]">
             <a href="/" class="group flex items-center gap-3">
                 <span
-                    class="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-forest-900 shadow-[0_12px_28px_-12px_rgba(11,47,36,0.7)] transition-transform duration-500 group-hover:-rotate-6">
-                    <x-lucide-mountain class="h-6 w-6 text-forest-300" />
+                    class="flex h-10 w-10 items-center justify-center overflow-hidden rounded-2xl bg-forest-900 shadow-[0_12px_28px_-12px_rgba(11,47,36,0.7)] transition-transform duration-500 group-hover:-rotate-6 sm:h-11 sm:w-11">
+                    <x-lucide-mountain class="h-5 w-5 text-forest-300 sm:h-6 sm:w-6" />
                 </span>
                 <span class="flex flex-col leading-none">
-                    <span class="font-display text-[1.45rem] font-bold tracking-tight text-forest-950">Siwida</span>
+                    <span class="font-display text-[1.35rem] font-bold tracking-tight text-forest-950 sm:text-[1.45rem]">Siwida</span>
                     <span class="mt-1 text-[9px] font-bold tracking-[0.16em] text-forest-600 uppercase sm:text-[10px]">
                         Wisata Desa Leuwiliang
                     </span>
@@ -96,55 +96,6 @@
                             </form>
                         </div>
                     </details>
-                @endguest
-            </div>
-
-            <button type="button" data-mobile-menu-toggle aria-expanded="false" aria-controls="mobile-menu"
-                aria-label="Buka menu navigasi"
-                class="btn-icon border border-forest-900/10 bg-white/70 text-forest-900 lg:hidden">
-                <x-lucide-menu class="h-5 w-5" />
-            </button>
-        </div>
-
-        <div id="mobile-menu" data-mobile-menu class="mobile-menu border-t border-forest-900/5 bg-cream/95 lg:hidden">
-            <div class="container-page flex flex-col gap-1 py-4">
-                <a href="/"
-                    class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-forest-900 transition-colors hover:bg-white">
-                    <x-lucide-house class="h-4 w-4 text-forest-500" />
-                    Beranda
-                </a>
-                <a href="/#destinasi"
-                    class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-forest-900 transition-colors hover:bg-white">
-                    <x-lucide-compass class="h-4 w-4 text-forest-500" />
-                    Destinasi
-                </a>
-                <a href="/requestTourisms/create"
-                    class="flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold text-forest-900 transition-colors hover:bg-white">
-                    <x-lucide-send class="h-4 w-4 text-forest-500" />
-                    Permintaan Wisata
-                </a>
-
-                <div class="my-2 h-px bg-forest-900/5"></div>
-
-                @guest
-                    <div class="grid grid-cols-2 gap-2">
-                        <a href="/login" class="btn-secondary px-4 py-2.5 text-xs">Masuk</a>
-                        <a href="/users/create" class="btn-primary px-4 py-2.5 text-xs">Daftar</a>
-                    </div>
-                @else
-                    <div class="rounded-2xl bg-white p-3">
-                        <p class="text-xs font-bold text-forest-950">{{ auth()->user()->name }}</p>
-                        <p class="text-xs text-muted">@ {{ auth()->user()->username }}</p>
-                        <div class="mt-3 flex flex-wrap gap-2">
-                            @if (auth()->user()->isAdmin)
-                                <a href="/admin/tourisms" class="btn-primary px-4 py-2 text-xs">Panel Admin</a>
-                            @endif
-                            <form action="/logout" method="POST">
-                                @csrf
-                                <button type="submit" class="btn-secondary px-4 py-2 text-xs">Keluar</button>
-                            </form>
-                        </div>
-                    </div>
                 @endguest
             </div>
         </div>
@@ -224,5 +175,97 @@
             </div>
         </div>
     </footer>
+
+    {{-- Mobile bottom navigation --}}
+    <nav class="bottom-dock-wrap" aria-label="Navigasi bawah">
+        <div class="bottom-dock">
+            <a href="/"
+                class="dock-item {{ request()->is('/') || request()->is('villages/*') ? 'is-active' : '' }}"
+                aria-label="Beranda">
+                <x-lucide-house class="h-5 w-5" />
+                <span>Beranda</span>
+            </a>
+            <a href="/#destinasi"
+                class="dock-item {{ request()->is('tourisms/*') ? 'is-active' : '' }}"
+                aria-label="Destinasi wisata">
+                <x-lucide-compass class="h-5 w-5" />
+                <span>Destinasi</span>
+            </a>
+            <a href="/requestTourisms/create"
+                class="dock-item is-accent {{ request()->is('requestTourisms/*') ? 'is-active' : '' }}"
+                aria-label="Ajukan permintaan wisata">
+                <x-lucide-send class="h-5 w-5" />
+                <span>Permintaan</span>
+            </a>
+            @auth
+                <button type="button" data-mobile-account-toggle aria-haspopup="dialog" aria-expanded="false"
+                    class="dock-item" aria-label="Buka menu akun">
+                    <span class="flex h-5 w-5 items-center justify-center rounded-full bg-forest-400 text-[9px] font-bold text-forest-950">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </span>
+                    <span>Akun</span>
+                </button>
+            @else
+                <a href="/login"
+                    class="dock-item {{ request()->is('login') || request()->is('users/create') ? 'is-active' : '' }}"
+                    aria-label="Masuk akun">
+                    <x-lucide-user class="h-5 w-5" />
+                    <span>Masuk</span>
+                </a>
+            @endauth
+        </div>
+    </nav>
+
+    {{-- Mobile account sheet --}}
+    @auth
+        <div data-mobile-account-sheet class="mobile-account-sheet" role="dialog" aria-modal="true"
+            aria-label="Menu akun" aria-hidden="true">
+            <button type="button" data-mobile-account-close
+                class="absolute inset-0 h-full w-full cursor-default bg-forest-950/60 backdrop-blur-sm"
+                aria-label="Tutup menu akun"></button>
+
+            <div data-mobile-account-panel
+                class="mobile-account-panel absolute inset-x-0 bottom-0 rounded-t-[2rem] border-t border-white/50 bg-cream p-5 shadow-soft">
+                <div class="mx-auto mb-5 h-1.5 w-12 rounded-full bg-forest-900/15"></div>
+
+                <div class="flex items-center gap-3.5">
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-forest-900 font-display text-xl font-bold text-forest-100">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate font-display text-lg font-bold text-forest-950">{{ auth()->user()->name }}</p>
+                        <p class="truncate text-xs text-muted">@ {{ auth()->user()->username }}</p>
+                    </div>
+                    @if (auth()->user()->isAdmin)
+                        <span class="badge-green">
+                            <x-lucide-shield class="h-3 w-3" />
+                            Admin
+                        </span>
+                    @endif
+                </div>
+
+                <div class="mt-5 grid gap-2.5">
+                    @if (auth()->user()->isAdmin)
+                        <a href="/admin/tourisms" class="btn-primary w-full justify-between px-5 py-3.5">
+                            <span class="flex items-center gap-2.5">
+                                <x-lucide-layout-dashboard class="h-4 w-4" />
+                                Panel Admin
+                            </span>
+                            <x-lucide-arrow-right class="h-4 w-4" />
+                        </a>
+                    @endif
+
+                    <form action="/logout" method="POST">
+                        @csrf
+                        <button type="submit"
+                            class="btn-secondary w-full justify-center border-clay/15 bg-clay/5 px-5 py-3.5 text-clay hover:border-clay/25 hover:bg-clay/10">
+                            <x-lucide-log-out class="h-4 w-4" />
+                            Keluar dari akun
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    @endauth
 </body>
 </html>

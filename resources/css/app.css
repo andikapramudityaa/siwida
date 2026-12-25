@@ -426,6 +426,78 @@
     }
 }
 
+@layer components {
+    .bottom-dock-wrap {
+        @apply pointer-events-none fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pt-8 lg:hidden;
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+        background: linear-gradient(to top, rgba(247, 243, 232, 0.96) 20%, rgba(247, 243, 232, 0));
+    }
+
+    .bottom-dock-wrap-admin {
+        background: linear-gradient(to top, rgba(244, 241, 232, 0.97) 20%, rgba(244, 241, 232, 0));
+    }
+
+    .bottom-dock {
+        @apply pointer-events-auto flex w-full max-w-md items-center gap-1 rounded-[1.8rem] border border-white/10 bg-forest-950/95 p-1.5;
+        box-shadow: 0 24px 60px -18px rgba(11, 47, 36, 0.65);
+        backdrop-filter: blur(20px);
+    }
+
+    .dock-item {
+        @apply relative flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-[1.35rem] px-2 py-2.5 text-[10px] font-bold tracking-tight text-forest-100/65 transition-all duration-300 active:scale-95;
+    }
+
+    .dock-item:hover {
+        @apply text-white;
+    }
+
+    .dock-item.is-active {
+        @apply bg-white/10 text-white;
+    }
+
+    .dock-item.is-accent {
+        @apply bg-sun text-forest-950;
+        box-shadow: 0 12px 24px -14px rgba(244, 185, 66, 0.9);
+    }
+
+    .dock-item.is-accent:hover {
+        @apply bg-[#f7c65f] text-forest-950;
+    }
+
+    .dock-item.is-accent.is-active {
+        @apply bg-sun text-forest-950 ring-2 ring-white/40;
+    }
+
+    .dock-badge {
+        @apply absolute -top-2 -right-3 inline-flex min-w-4 items-center justify-center rounded-full bg-clay px-1 py-0.5 text-[8px] leading-none font-bold text-white;
+        box-shadow: 0 0 0 2px var(--color-forest-950);
+    }
+
+    .mobile-account-sheet {
+        @apply pointer-events-none fixed inset-0 z-[70] opacity-0 transition-opacity duration-300 lg:hidden;
+    }
+
+    .mobile-account-sheet.is-open {
+        @apply pointer-events-auto opacity-100;
+    }
+
+    .mobile-account-panel {
+        transform: translateY(105%);
+        transition: transform 0.5s var(--ease-smooth);
+        padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1.5rem);
+    }
+
+    .mobile-account-sheet.is-open .mobile-account-panel {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1023px) {
+    html {
+        scroll-padding-bottom: 6.5rem;
+    }
+}
+
 /* Leaflet overrides */
 .leaflet-container {
     font-family: var(--font-sans);
