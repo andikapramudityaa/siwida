@@ -4,70 +4,33 @@ namespace Database\Seeders;
 
 use App\Models\Village;
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 
 class VillageSeeder extends Seeder
 {
     /**
-     * Run the database seeds.
-     *
-     * @return void
+     * Seed the application's villages.
      */
-    public function run()
+    public function run(): void
     {
-        Village::create([
-            'name' => 'Barengkok',
-            'slug' => 'Barengkok',
-        ]);
+        $villages = [
+            ['name' => 'Barengkok', 'slug' => 'Barengkok'],
+            ['name' => 'Cibeber I', 'slug' => 'Cibeber-I'],
+            ['name' => 'Cibeber II', 'slug' => 'Cibeber-II'],
+            ['name' => 'Karacak', 'slug' => 'Karacak'],
+            ['name' => 'Karehkel', 'slug' => 'Karehkel'],
+            ['name' => 'Karyasari', 'slug' => 'Karyasari'],
+            ['name' => 'Leuwiliang', 'slug' => 'Leuwiliang'],
+            ['name' => 'Leuwimekar', 'slug' => 'Leuwimekar'],
+            ['name' => 'Pabangbon', 'slug' => 'Pabangbon'],
+            ['name' => 'Purasari', 'slug' => 'Purasari'],
+            ['name' => 'Puraseda', 'slug' => 'Puraseda'],
+        ];
 
-        Village::create([
-            'name' => 'Cibeber I',
-            'slug' => 'Cibeber-I',
-        ]);
-
-        Village::create([
-            'name' => 'Cibeber II',
-            'slug' => 'Cibeber-II',
-        ]);
-
-        Village::create([
-            'name' => 'Karacak',
-            'slug' => 'Karacak',
-        ]);
-
-        Village::create([
-            'name' => 'Karehkel',
-            'slug' => 'Karehkel',
-        ]);
-
-        Village::create([
-            'name' => 'Karyasari',
-            'slug' => 'Karyasari',
-        ]);
-
-        Village::create([
-            'name' => 'Leuwiliang',
-            'slug' => 'Leuwiliang',
-        ]);
-
-        Village::create([
-            'name' => 'Leuwimekar',
-            'slug' => 'Leuwimekar',
-        ]);
-
-        Village::create([
-            'name' => 'Pabangbon',
-            'slug' => 'Pabangbon',
-        ]);
-
-        Village::create([
-            'name' => 'Purasari',
-            'slug' => 'Purasari',
-        ]);
-
-        Village::create([
-            'name' => 'Puraseda',
-            'slug' => 'Puraseda',
-        ]);
+        foreach ($villages as $village) {
+            Village::updateOrCreate(
+                ['slug' => $village['slug']],
+                $village,
+            );
+        }
     }
 }
