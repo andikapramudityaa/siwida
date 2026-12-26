@@ -7,9 +7,7 @@
     <meta name="theme-color" content="#0b2f24" />
     <title>Admin Siwida — {{ $pageTitle ?? 'Panel Admin' }}</title>
 
-    <script>
-        document.documentElement.classList.add('js');
-    </script>
+    @include('partials.theme-init')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -117,7 +115,10 @@
                     </div>
                 </div>
 
-                <details data-dropdown class="group relative shrink-0">
+                <div class="flex items-center gap-2">
+                    <x-theme-toggle />
+
+                    <details data-dropdown class="group relative shrink-0">
                     <summary
                         class="flex cursor-pointer list-none items-center gap-2.5 rounded-full border border-forest-900/10 bg-white py-1.5 pr-3 pl-1.5 transition-all duration-300 hover:border-forest-900/20 sm:pr-3.5">
                         <span class="flex h-8 w-8 items-center justify-center rounded-full bg-forest-900 text-xs font-bold text-forest-100">
@@ -140,7 +141,8 @@
                             </button>
                         </form>
                     </div>
-                </details>
+                    </details>
+                </div>
             </div>
         </header>
 

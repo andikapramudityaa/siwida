@@ -9,9 +9,7 @@
     <meta name="theme-color" content="#0b2f24" />
     <title>Siwida — {{ $pageTitle ?? 'Wisata Desa Leuwiliang' }}</title>
 
-    <script>
-        document.documentElement.classList.add('js');
-    </script>
+    @include('partials.theme-init')
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -53,6 +51,7 @@
             </nav>
 
             <div class="hidden items-center gap-2 lg:flex">
+                <x-theme-toggle />
                 @guest
                     <a href="/login" class="btn-ghost">Masuk</a>
                     <a href="/users/create" class="btn-primary px-5 py-2.5 text-xs">
@@ -98,6 +97,8 @@
                     </details>
                 @endguest
             </div>
+
+            <x-theme-toggle class="lg:hidden" />
         </div>
     </header>
 

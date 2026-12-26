@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
     --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
@@ -585,4 +587,646 @@
         opacity: 1;
         transform: none;
     }
+}
+
+/* ==========================================================================
+   Theme toggle
+   ========================================================================== */
+@layer components {
+    .theme-toggle {
+        @apply inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-forest-900/10 bg-white text-forest-800 shadow-[0_8px_20px_-14px_rgba(11,47,36,0.55)] transition-all duration-300 hover:-translate-y-0.5 hover:border-forest-900/20 hover:bg-forest-50 hover:text-forest-950 active:translate-y-0 active:scale-95;
+        transition-timing-function: var(--ease-smooth);
+    }
+
+    .theme-toggle [data-theme-icon="sun"] {
+        display: none;
+    }
+
+    html.dark .theme-toggle [data-theme-icon="sun"] {
+        display: block;
+    }
+
+    html.dark .theme-toggle [data-theme-icon="moon"] {
+        display: none;
+    }
+
+    html.dark .theme-toggle {
+        border-color: rgba(224, 238, 228, 0.14);
+        background-color: rgba(19, 42, 34, 0.9);
+        color: #f4b942;
+        box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.8);
+    }
+
+    html.dark .theme-toggle:hover {
+        border-color: rgba(125, 219, 182, 0.38);
+        background-color: #1a362c;
+        color: #f7c65f;
+    }
+}
+
+/* ==========================================================================
+   Dark theme
+   Deep forest/charcoal surfaces, warm off-white text, restrained amber and
+   green accents. Every rule is scoped to html.dark so the light theme stays
+   visually unchanged.
+   ========================================================================== */
+html.dark {
+    color-scheme: dark;
+    background-color: #07140f;
+
+    /* Palette tokens used by solid utilities and @apply inside components. */
+    --color-cream: #07140f;
+    --color-cream-dark: #0a1c16;
+    --color-sand: #10241d;
+    --color-ink: #f4efe2;
+    --color-muted: #a3b7ac;
+    --color-forest-500: #45c497;
+    --color-forest-600: #79dab6;
+
+    /* Semantic dark tokens. */
+    --d-bg: #07140f;
+    --d-bg-elevated: #0a1c16;
+    --d-surface: #0e211a;
+    --d-surface-2: #132a22;
+    --d-surface-3: #1a362c;
+    --d-surface-glass: rgba(14, 33, 26, 0.86);
+    --d-border: rgba(224, 238, 228, 0.12);
+    --d-border-subtle: rgba(224, 238, 228, 0.07);
+    --d-border-strong: rgba(224, 238, 228, 0.24);
+    --d-text: #f4efe2;
+    --d-text-soft: #dfe7e0;
+    --d-text-muted: #a3b7ac;
+    --d-accent: #7ddbb6;
+    --d-accent-strong: #4cbf92;
+    --d-amber: #f4b942;
+    --d-amber-text: #f5c76a;
+    --d-clay: #f08a70;
+    --d-brand: #1c6b52;
+    --d-brand-hover: #238165;
+    --d-shadow-card: 0 24px 60px -34px rgba(0, 0, 0, 0.82);
+}
+
+html.dark ::selection {
+    background: var(--color-forest-500);
+    color: #04150e;
+}
+
+html.dark :focus-visible {
+    outline-color: rgba(125, 219, 182, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   Utility overrides for raw Tailwind classes used across Blade views
+   -------------------------------------------------------------------------- */
+
+/* Surfaces */
+html.dark .bg-white {
+    background-color: var(--d-surface);
+}
+
+html.dark .bg-white\/90 {
+    background-color: rgba(9, 23, 18, 0.86);
+}
+
+html.dark .bg-white\/80 {
+    background-color: rgba(14, 33, 26, 0.88);
+}
+
+html.dark .bg-white\/70 {
+    background-color: rgba(14, 33, 26, 0.78);
+}
+
+html.dark .bg-white\/50 {
+    background-color: rgba(14, 33, 26, 0.5);
+}
+
+html.dark .hover\:bg-white:hover {
+    background-color: var(--d-surface-3);
+}
+
+html.dark .focus\:bg-white:focus {
+    background-color: var(--d-surface-2);
+}
+
+html.dark .bg-forest-50 {
+    background-color: var(--d-surface-2);
+}
+
+html.dark .bg-forest-50\/50 {
+    background-color: rgba(19, 42, 34, 0.62);
+}
+
+html.dark .bg-forest-50\/60 {
+    background-color: #0b1b16;
+}
+
+html.dark .bg-forest-50\/70 {
+    background-color: rgba(19, 42, 34, 0.76);
+}
+
+html.dark .bg-forest-50\/80 {
+    background-color: rgba(19, 42, 34, 0.86);
+}
+
+html.dark .hover\:bg-forest-50:hover {
+    background-color: var(--d-surface-3);
+}
+
+html.dark .bg-forest-100 {
+    background-color: var(--d-surface-3);
+}
+
+html.dark .bg-forest-100\/70 {
+    background-color: rgba(26, 54, 44, 0.82);
+}
+
+html.dark .hover\:bg-forest-100\/70:hover {
+    background-color: rgba(26, 54, 44, 0.92);
+}
+
+html.dark .bg-forest-900 {
+    background-color: var(--d-brand);
+}
+
+html.dark .hover\:bg-forest-900:hover {
+    background-color: var(--d-brand-hover);
+}
+
+html.dark .focus\:bg-forest-900:focus {
+    background-color: var(--d-brand);
+}
+
+html.dark .group:hover .group-hover\:bg-forest-900 {
+    background-color: var(--d-brand-hover);
+}
+
+html.dark .bg-forest-900\/5 {
+    background-color: rgba(224, 238, 228, 0.06);
+}
+
+html.dark .bg-forest-900\/10 {
+    background-color: rgba(224, 238, 228, 0.12);
+}
+
+html.dark .bg-forest-900\/15 {
+    background-color: rgba(224, 238, 228, 0.2);
+}
+
+html.dark .bg-forest-950\/5 {
+    background-color: rgba(224, 238, 228, 0.05);
+}
+
+html.dark .hover\:bg-forest-900\/5:hover {
+    background-color: rgba(224, 238, 228, 0.07);
+}
+
+html.dark .bg-sun\/10 {
+    background-color: rgba(244, 185, 66, 0.1);
+}
+
+html.dark .bg-sun\/20 {
+    background-color: rgba(244, 185, 66, 0.14);
+}
+
+html.dark .bg-sun\/25 {
+    background-color: rgba(244, 185, 66, 0.16);
+}
+
+html.dark .hover\:bg-sun:hover {
+    background-color: var(--d-amber);
+    color: #06170f;
+}
+
+html.dark .bg-clay\/5 {
+    background-color: rgba(240, 138, 112, 0.08);
+}
+
+html.dark .bg-clay\/10 {
+    background-color: rgba(240, 138, 112, 0.13);
+}
+
+html.dark .hover\:bg-clay\/10:hover {
+    background-color: rgba(240, 138, 112, 0.16);
+}
+
+html.dark .hover\:bg-clay\/15:hover {
+    background-color: rgba(240, 138, 112, 0.18);
+}
+
+/* Admin shell + footer surfaces (arbitrary light values) */
+html.dark .bg-\[\#f4f1e8\] {
+    background-color: var(--d-bg);
+}
+
+html.dark .bg-\[\#f4f1e8\]\/85 {
+    background-color: rgba(7, 20, 15, 0.88);
+}
+
+html.dark .bg-\[\#08241b\] {
+    background-color: #05140f;
+}
+
+html.dark footer {
+    border-color: var(--d-border);
+    background-color: rgba(10, 28, 22, 0.72);
+}
+
+/* Borders + dividers */
+html.dark .border-forest-900 {
+    border-color: rgba(125, 219, 182, 0.45);
+}
+
+html.dark .border-forest-900\/5 {
+    border-color: var(--d-border-subtle);
+}
+
+html.dark .border-forest-900\/10 {
+    border-color: var(--d-border);
+}
+
+html.dark .border-forest-900\/15 {
+    border-color: var(--d-border-strong);
+}
+
+html.dark .border-forest-900\/20 {
+    border-color: var(--d-border-strong);
+}
+
+html.dark .border-forest-900\/25 {
+    border-color: var(--d-border-strong);
+}
+
+html.dark .hover\:border-forest-900\/20:hover {
+    border-color: var(--d-border-strong);
+}
+
+html.dark .hover\:border-forest-900\/25:hover {
+    border-color: rgba(125, 219, 182, 0.42);
+}
+
+html.dark .border-white\/40,
+html.dark .border-white\/50 {
+    border-color: var(--d-border);
+}
+
+html.dark .border-clay\/15,
+html.dark .border-clay\/20,
+html.dark .border-clay\/25 {
+    border-color: rgba(240, 138, 112, 0.3);
+}
+
+html.dark .hover\:border-clay\/25:hover {
+    border-color: rgba(240, 138, 112, 0.42);
+}
+
+html.dark .divide-forest-900\/5 > :not(:last-child) {
+    border-color: var(--d-border-subtle);
+}
+
+/* Text */
+html.dark .text-forest-950,
+html.dark .text-forest-900 {
+    color: var(--d-text);
+}
+
+html.dark .text-forest-800 {
+    color: var(--d-text-soft);
+}
+
+html.dark .text-forest-700 {
+    color: #b9e3d0;
+}
+
+html.dark .text-forest-700\/45 {
+    color: rgba(163, 183, 172, 0.55);
+}
+
+html.dark .text-forest-700\/50 {
+    color: rgba(185, 227, 208, 0.6);
+}
+
+html.dark .text-forest-800\/75 {
+    color: rgba(223, 231, 224, 0.78);
+}
+
+html.dark .text-muted\/40 {
+    color: rgba(163, 183, 172, 0.42);
+}
+
+html.dark .text-muted\/60 {
+    color: rgba(163, 183, 172, 0.62);
+}
+
+html.dark .text-muted\/70 {
+    color: rgba(163, 183, 172, 0.75);
+}
+
+html.dark .placeholder\:text-muted\/60::placeholder {
+    color: rgba(163, 183, 172, 0.55);
+}
+
+html.dark .hover\:text-forest-900:hover,
+html.dark .hover\:text-forest-950:hover {
+    color: var(--d-text);
+}
+
+html.dark .hover\:text-forest-600:hover {
+    color: #a7edd3;
+}
+
+html.dark .text-clay {
+    color: var(--d-clay);
+}
+
+html.dark .text-clay\/90 {
+    color: rgba(240, 138, 112, 0.9);
+}
+
+html.dark .text-\[\#8a5a12\] {
+    color: var(--d-amber-text);
+}
+
+/* Keep dark ink readable on solid amber / bright green fills. */
+html.dark .bg-sun.text-forest-950,
+html.dark .bg-forest-400.text-forest-950,
+html.dark .bg-forest-300.text-forest-950 {
+    color: #06170f;
+}
+
+/* Native controls */
+html.dark select option {
+    background-color: var(--d-surface);
+    color: var(--d-text);
+}
+
+/* --------------------------------------------------------------------------
+   Component overrides
+   -------------------------------------------------------------------------- */
+@layer components {
+    html.dark body {
+        background-color: var(--d-bg);
+        color: var(--d-text);
+    }
+
+    html.dark .btn-primary {
+        background-color: #3fbf92;
+        color: #04150e;
+        box-shadow: 0 14px 30px -16px rgba(63, 191, 146, 0.65);
+    }
+
+    html.dark .btn-primary:hover {
+        background-color: #59cfa7;
+        box-shadow: 0 20px 34px -16px rgba(63, 191, 146, 0.6);
+    }
+
+    html.dark .btn-accent {
+        box-shadow: 0 14px 30px -16px rgba(244, 185, 66, 0.55);
+    }
+
+    html.dark .btn-secondary {
+        border-color: var(--d-border);
+        background-color: var(--d-surface-2);
+        color: var(--d-text);
+    }
+
+    html.dark .btn-secondary:hover {
+        border-color: rgba(125, 219, 182, 0.38);
+        background-color: var(--d-surface-3);
+    }
+
+    html.dark .btn-ghost {
+        color: var(--d-text-soft);
+    }
+
+    html.dark .btn-ghost:hover {
+        background-color: rgba(224, 238, 228, 0.07);
+    }
+
+    html.dark .field-label {
+        color: var(--d-text);
+    }
+
+    html.dark .field-input {
+        border-color: var(--d-border);
+        background-color: #0b1b16;
+        color: var(--d-text);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+    }
+
+    html.dark .field-input:hover {
+        border-color: var(--d-border-strong);
+    }
+
+    html.dark .field-input:focus {
+        border-color: var(--d-accent-strong);
+        background-color: var(--d-surface-2);
+    }
+
+    html.dark .field-input.is-invalid {
+        border-color: var(--d-clay);
+    }
+
+    html.dark .card {
+        border-color: var(--d-border);
+        background-color: var(--d-surface);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02), var(--d-shadow-card);
+    }
+
+    html.dark .card-soft {
+        border-color: var(--d-border);
+        background-color: rgba(19, 42, 34, 0.72);
+    }
+
+    html.dark .badge-green {
+        background-color: rgba(76, 191, 146, 0.16);
+        color: #8ee0c1;
+    }
+
+    html.dark .badge-amber {
+        background-color: rgba(244, 185, 66, 0.15);
+        color: var(--d-amber-text);
+    }
+
+    html.dark .badge-sky {
+        background-color: rgba(56, 189, 248, 0.14);
+        color: #7dd3fc;
+    }
+
+    html.dark .badge-clay {
+        background-color: rgba(240, 138, 112, 0.14);
+        color: var(--d-clay);
+    }
+
+    html.dark .site-header {
+        border-color: var(--d-border-subtle);
+        background-color: rgba(7, 20, 15, 0.86);
+    }
+
+    html.dark .site-header.is-scrolled {
+        border-color: var(--d-border);
+        background-color: rgba(7, 20, 15, 0.93);
+        box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.85);
+    }
+
+    html.dark .nav-link {
+        color: rgba(223, 231, 224, 0.78);
+    }
+
+    html.dark .nav-link:hover,
+    html.dark .nav-link.is-active {
+        color: var(--d-text);
+    }
+
+    html.dark .hero-mesh {
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    html.dark .dot-pattern {
+        background-image: radial-gradient(rgba(244, 239, 226, 0.08) 1px, transparent 1px);
+    }
+
+    html.dark .tourism-card {
+        border-color: var(--d-border);
+        background-color: var(--d-surface);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02);
+    }
+
+    html.dark .tourism-card:hover {
+        border-color: rgba(125, 219, 182, 0.32);
+        box-shadow: var(--d-shadow-card);
+    }
+
+    html.dark .upload-zone {
+        border-color: var(--d-border-strong);
+        background-color: rgba(19, 42, 34, 0.62);
+    }
+
+    html.dark .upload-zone:hover,
+    html.dark .upload-zone.is-dragover {
+        border-color: var(--d-accent-strong);
+        background-color: rgba(26, 54, 44, 0.82);
+    }
+
+    html.dark .upload-zone.has-preview {
+        border-color: var(--d-border);
+        background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    html.dark .map-shell {
+        border-color: var(--d-border);
+        background-color: #0b1b16;
+        box-shadow: 0 30px 80px -42px rgba(0, 0, 0, 0.9);
+    }
+
+    html.dark .map-shell::after {
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    }
+
+    html.dark .admin-sidebar {
+        background:
+            radial-gradient(circle at 15% 0%, rgba(76, 191, 146, 0.16), transparent 40%),
+            linear-gradient(180deg, #08251b 0%, #05140f 100%);
+    }
+
+    html.dark .admin-nav-link {
+        color: rgba(226, 247, 239, 0.7);
+    }
+
+    html.dark .admin-table tbody tr:hover {
+        background-color: rgba(224, 238, 228, 0.035);
+    }
+
+    html.dark .stat-card {
+        border-color: var(--d-border);
+        background-color: var(--d-surface);
+        box-shadow: 0 1px 0 rgba(255, 255, 255, 0.02);
+    }
+
+    html.dark .stat-card::after {
+        background-color: rgba(76, 191, 146, 0.14);
+    }
+
+    html.dark .bottom-dock-wrap {
+        background: linear-gradient(to top, rgba(7, 20, 15, 0.97) 20%, rgba(7, 20, 15, 0));
+    }
+
+    html.dark .bottom-dock-wrap-admin {
+        background: linear-gradient(to top, rgba(7, 20, 15, 0.98) 20%, rgba(7, 20, 15, 0));
+    }
+
+    html.dark .bottom-dock {
+        border-color: rgba(224, 238, 228, 0.12);
+        background-color: rgba(5, 23, 17, 0.96);
+        box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    html.dark .dock-item.is-accent.is-active {
+        color: #06170f;
+    }
+
+    html.dark .mobile-account-panel {
+        border-color: var(--d-border);
+        box-shadow: 0 -24px 60px -30px rgba(0, 0, 0, 0.85);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Leaflet map (dark controls, popups, and tiles)
+   -------------------------------------------------------------------------- */
+html.dark .leaflet-container {
+    background: #0b1b16;
+}
+
+html.dark .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.86) contrast(0.92) saturate(0.72);
+}
+
+html.dark .leaflet-control-zoom {
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85) !important;
+}
+
+html.dark .leaflet-control-zoom a {
+    background-color: var(--d-surface-2) !important;
+    color: var(--d-text) !important;
+    border-color: var(--d-border) !important;
+}
+
+html.dark .leaflet-control-zoom a:hover {
+    background-color: var(--d-surface-3) !important;
+    color: #ffffff !important;
+}
+
+html.dark .leaflet-popup-content-wrapper {
+    border: 1px solid var(--d-border);
+    background: var(--d-surface);
+    color: var(--d-text);
+    box-shadow: 0 22px 50px -22px rgba(0, 0, 0, 0.75) !important;
+}
+
+html.dark .leaflet-popup-tip {
+    background: var(--d-surface);
+}
+
+html.dark .leaflet-popup-content a {
+    color: var(--d-accent);
+}
+
+html.dark .leaflet-container .leaflet-control-attribution {
+    background: rgba(7, 20, 15, 0.8) !important;
+    color: var(--d-text-muted);
+}
+
+html.dark .leaflet-container .leaflet-control-attribution a {
+    color: var(--d-accent);
+}
+
+html.dark .leaflet-container a.leaflet-popup-close-button {
+    color: var(--d-text-muted);
+}
+
+html.dark .tourism-map-pin {
+    border-color: #0e211a;
+    background: #1c6b52;
+    color: #b9f0dc;
+    box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.75);
 }

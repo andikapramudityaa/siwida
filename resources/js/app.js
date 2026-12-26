@@ -5,6 +5,80 @@ import 'leaflet/dist/leaflet.css';
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* -------------------------------------------------------------------------- */
+/*  Theme toggle (light / dark)                                               */
+/* -------------------------------------------------------------------------- */
+const THEME_KEY = 'siwida-theme';
+const themeRoot = document.documentElement;
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+const themeButtons = document.querySelectorAll('[data-theme-toggle]');
+const systemDarkQuery = window.matchMedia
+    ? window.matchMedia('(prefers-color-scheme: dark)')
+    : { matches: false };
+
+const getStoredTheme = () => {
+    try {
+        const value = window.localStorage.getItem(THEME_KEY);
+
+        return value === 'dark' || value === 'light' ? value : null;
+    } catch (error) {
+        return null;
+    }
+};
+
+const updateThemeControls = (theme) => {
+    const isDark = theme === 'dark';
+
+    themeButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(isDark));
+        button.setAttribute('aria-label', isDark ? 'Ganti tema ke mode terang' : 'Ganti tema ke mode gelap');
+        button.setAttribute('title', isDark ? 'Beralih ke mode terang' : 'Beralih ke mode gelap');
+    });
+};
+
+const applyTheme = (theme, persist = false) => {
+    const isDark = theme === 'dark';
+
+    themeRoot.classList.toggle('dark', isDark);
+    themeRoot.dataset.theme = theme;
+
+    if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', isDark ? '#07140f' : '#0b2f24');
+    }
+
+    updateThemeControls(theme);
+
+    if (persist) {
+        try {
+            window.localStorage.setItem(THEME_KEY, theme);
+        } catch (error) {
+            // Ignore storage failures so toggling still works for this page view.
+        }
+    }
+};
+
+updateThemeControls(themeRoot.classList.contains('dark') ? 'dark' : 'light');
+
+themeButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+        const nextTheme = themeRoot.classList.contains('dark') ? 'light' : 'dark';
+
+        applyTheme(nextTheme, true);
+    });
+});
+
+systemDarkQuery.addEventListener?.('change', (event) => {
+    if (getStoredTheme() === null) {
+        applyTheme(event.matches ? 'dark' : 'light');
+    }
+});
+
+window.addEventListener('storage', (event) => {
+    if (event.key === THEME_KEY && (event.newValue === 'dark' || event.newValue === 'light')) {
+        applyTheme(event.newValue);
+    }
+});
+
+/* -------------------------------------------------------------------------- */
 /*  Header scroll state                                                       */
 /* -------------------------------------------------------------------------- */
 const header = document.querySelector('[data-site-header]');

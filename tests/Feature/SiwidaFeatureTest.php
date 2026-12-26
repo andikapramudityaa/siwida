@@ -280,4 +280,24 @@ class SiwidaFeatureTest extends TestCase
             ->assertSee('Destinasi lain di Desa '.$village->name)
             ->assertSee($related->name);
     }
+
+    public function test_public_and_admin_layouts_include_theme_toggle_and_early_theme_init(): void
+    {
+        $admin = User::factory()->create(['isAdmin' => true]);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee("localStorage.getItem('siwida-theme')", false)
+            ->assertSee('prefers-color-scheme: dark', false)
+            ->assertSee('name="theme-color"', false)
+            ->assertSee('aria-label="Ganti tema ke mode gelap"', false);
+
+        $this->actingAs($admin)
+            ->get('/admin/tourisms')
+            ->assertOk()
+            ->assertSee('data-theme-toggle', false)
+            ->assertSee("localStorage.getItem('siwida-theme')", false)
+            ->assertSee('name="theme-color"', false);
+    }
 }
