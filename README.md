@@ -6,10 +6,12 @@ Siwida membantu wisatawan menemukan destinasi menarik di setiap desa, sekaligus 
 
 ## 📸 Tampilan Website
 
-Screenshot berikut diambil menggunakan data demo Siwida.
+Screenshot berikut diambil menggunakan data demo Siwida. Siwida tersedia dalam **mode terang dan gelap** — gambar utama di bawah memperlihatkan keduanya pada halaman beranda yang sama (kiri mode gelap, kanan mode terang).
 
 ### Halaman Publik
-![Beranda Siwida](docs/screenshots/beranda.png)
+![Beranda Siwida dalam mode terang dan gelap](docs/screenshots/beranda-light-dark.webp)
+
+<sub>Tangkapan mentah 1440×960: [mode terang](docs/screenshots/beranda-light.png) · [mode gelap](docs/screenshots/beranda-dark.png) · [halaman penuh mode terang](docs/screenshots/beranda.png)</sub>
 
 ![Detail Wisata Siwida](docs/screenshots/detail-wisata.png)
 
@@ -36,6 +38,8 @@ Screenshot berikut diambil menggunakan data demo Siwida.
 
 Tampilan Siwida juga dirancang responsif agar nyaman digunakan di ponsel, termasuk navigasi khusus mobile.
 
+Tema terang dan gelap dapat diganti kapan saja lewat tombol tema di header halaman publik maupun panel admin. Pilihan tema tersimpan di perangkat, dan kunjungan pertama otomatis mengikuti preferensi warna sistem.
+
 ## 👤 Akun Demo
 
 | Peran | Username | Password |
@@ -46,6 +50,12 @@ Tampilan Siwida juga dirancang responsif agar nyaman digunakan di ponsel, termas
 
 ## 🛠️ Untuk Pengembang
 
-Kebutuhan sistem, teknologi yang digunakan, cara instalasi, testing, dan struktur proyek sudah dipisahkan ke dokumen khusus agar README ini tetap mudah dipahami:
+Kebutuhan sistem, teknologi yang digunakan, cara instalasi, testing, struktur proyek, tema gelap, dan otomatisasi screenshot sudah dipisahkan ke dokumen khusus agar README ini tetap mudah dipahami:
 
 ➡️ **[Baca Catatan Teknis](docs/TECHNICAL.md)**
+
+Untuk membuat ulang screenshot showcase terang/gelap (aplikasi harus berjalan dengan data demo, plus Playwright Chromium dan ImageMagick):
+
+```console
+npm run screenshots:showcase
+```

@@ -3,7 +3,8 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "screenshots:showcase": "node scripts/capture-showcase.mjs"
     },
     "dependencies": {
         "@fontsource-variable/fraunces": "^5.2.8",
@@ -13,6 +14,7 @@
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",
         "laravel-vite-plugin": "^3.2.2",
+        "playwright": "^1.66.1",
         "tailwindcss": "^4.3.5",
         "vite": "^8.4.6"
     }
