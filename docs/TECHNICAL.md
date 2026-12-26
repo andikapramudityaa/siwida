@@ -21,11 +21,6 @@ Dokumen ini berisi kebutuhan teknis, cara instalasi, arsitektur, dan panduan pen
 - MariaDB 11.4 (via Podman Compose)
 - PHPUnit 12
 
-## 🎨 Penpot Design
-Desain UI/UX Siwida tersedia di Penpot dan mencakup lima board utama: Beranda, Detail Wisata, Admin Wisata, Mobile Beranda, serta Mobile Admin (termasuk navigasi bawah mobile).
-
-🔗 **Buka desain:** [Siwida — Penpot Design](https://design.penpot.app/?screen=workspace&file-id=f58314f6-2d68-802a-8009-2617f908ea7c)
-
 ## 📦 Data Demo
 Seeder Siwida menyediakan data contoh yang siap dipakai:
 - 11 desa di Kecamatan Leuwiliang
